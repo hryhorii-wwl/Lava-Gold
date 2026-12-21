@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy & Policies | Lava Tap Tycoon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --agree-height: 64px;
+      --nav-height: 60px;
+      --gap: 12px;
+      --bg: #140806;
+      --surface: #1f0d09;
+      --surface2: #2a120c;
+      --accent: #ff6a1a;
+      --accent2: #ffc23d;
+      --text: #fff1e6;
+      --text-muted: #b89a8a;
+      --border: rgba(255,255,255,0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(var(--agree-height) + var(--nav-height) + var(--gap) * 2 + 20px);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255,106,26,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,194,61,0.05) 0%, transparent 60%);
+    }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      padding: 48px 24px 24px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(255,106,26,0.1);
+      border: 1px solid rgba(255,106,26,0.25);
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--text) 40%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 14px;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .header-links a {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s;
+    }
+    .header-links a:hover { color: var(--accent); }
+    .header-links a::before { content: '→'; font-size: 0.9em; }
+
+    /* ── CONTAINER ── */
+    .container {
+      width: 92%;
+      max-width: 780px;
+      margin: 0 auto 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+    }
+
+    @media (max-width: 520px) {
+      .container { padding: 24px 18px; }
+    }
+
+    /* ── TABS ── */
+    .tab-content { display: none; }
+    .tab-content.active {
+      display: block;
+      animation: slideUp 0.35s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .tab-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 32px 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-content h2:first-child { margin-top: 0; }
+
+    .tab-content h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent2);
+      margin: 22px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.85rem;
+    }
+
+    .tab-content p {
+      font-size: 0.97rem;
+      line-height: 1.8;
+      color: #ecd6c8;
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+
+    .tab-content ul {
+      margin: 10px 0 16px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tab-content ul li {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #ecd6c8;
+      font-weight: 300;
+      padding: 8px 12px 8px 16px;
+      margin-bottom: 4px;
+      border-left: 2px solid var(--accent);
+      background: rgba(255,106,26,0.04);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .tab-content a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .tab-content a:hover { text-decoration: underline; }
+
+    .effective-date {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav-wrapper {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--agree-height) + var(--gap));
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,106,26,0.05);
+      z-index: 120;
+      width: min(96vw, 740px);
+    }
+
+    .bottom-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .bottom-nav button {
+      background: transparent;
+      border: 1px solid var(--border);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 7px 13px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.25s;
+      letter-spacing: 0.2px;
+    }
+
+    .bottom-nav button:hover {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .bottom-nav button.active {
+      background: rgba(255,106,26,0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ── AGREE FOOTER ── */
+    .agree-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: var(--agree-height);
+      background: var(--accent);
+      z-index: 200;
+      padding-bottom: env(safe-area-inset-bottom);
+      box-sizing: content-box;
+    }
+
+    .agree-button {
+      width: 100%;
+      height: var(--agree-height);
+      border: none;
+      background: transparent;
+      color: #1a0904;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .agree-button:active { opacity: 0.85; }
+  </style>
+
+  <script>
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.getElementById(tabName).classList.add('active');
+      document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabName + '-tab').classList.add('active');
+    }
+
+    function onContinue(e) {
+      if (e) e.preventDefault();
+      window.location.href = "lavaapp://dora/open?param1=data";
+      return false;
+    }
+  </script>
+</head>
+
+<body onload="showTab('privacy')">
+
+  <div class="header">
+    <div class="header-badge">Legal Documents</div>
+    <h1>Lava Tap Tycoon</h1>
+    <div class="header-links">
+      <a href="https://play.google.com/store/apps/details?id=com.yorvexali.thumqerin.faznulo">App on Google Play</a>
+      <a href="https://play.google.com/store/apps/developer?id=ExampleDeveloper">Developer Profile</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- PRIVACY POLICY -->
+    <div id="privacy" class="tab-content active">
+      <span class="effective-date">Effective: December 18, 2026</span>
+
+      <h2>1. Introduction</h2>
+      <p>Thank you for playing Lava Tap Tycoon. We take your privacy seriously and have prepared this Privacy Policy to clearly explain what data we gather, how we use it, and what control you have over it.</p>
+
+      <h2>2. Information We Collect</h2>
+      <p>Our app may collect the following categories of information:</p>
+      <ul>
+        <li>Personal Details: Full name, email address</li>
+        <li>Technical Data: IP address, device model, operating system version</li>
+        <li>Behavioral Data: In-app activity, configured settings</li>
+      </ul>
+
+      <h3>2.1 Information You Share With Us</h3>
+      <p>During account creation, you provide us with basic personal details like your name and email. You may optionally share additional information, such as profile data, in-app preferences, or feedback on your experience.</p>
+
+      <h3>2.2 Automatically Gathered Data</h3>
+      <p>Certain data is collected automatically as you use our app — including device specifications, system logs, and general location data. This information helps us monitor performance, identify issues, and continuously improve the product.</p>
+
+      <h2>3. How We Use Your Information</h2>
+      <p>The data we collect serves the following purposes:</p>
+      <ul>
+        <li>Delivering and maintaining the core functionality of our services</li>
+        <li>Strengthening app performance and security infrastructure</li>
+        <li>Tailoring the experience to your individual preferences</li>
+        <li>Sending relevant communications, including updates and promotions</li>
+        <li>Meeting our obligations under applicable laws and regulations</li>
+        <li>Studying usage patterns to guide future improvements</li>
+      </ul>
+
+      <h2>4. Data Sharing</h2>
+      <p>We do not sell or disclose your personal data to outside parties, except when required to operate our services (such as hosting providers) or when mandated by law. Data may also be shared in the following cases:</p>
+      <ul>
+        <li>When you have granted explicit consent</li>
+        <li>To safeguard our legal rights and assets</li>
+        <li>In the context of a business merger, acquisition, or restructuring</li>
+      </ul>
+
+      <h2>5. Security</h2>
+      <p>We apply multiple layers of security to keep your data safe. That said, no digital transmission or storage system is entirely immune to risk, and we cannot guarantee unconditional security of your information.</p>
+
+      <h2>6. Cookies & Tracking</h2>
+      <p>We use cookies and comparable tracking tools to observe app activity and retain session data. You may configure your browser to block or alert you to cookies, though doing so could limit access to certain features of our app.</p>
+
+      <h2>7. External Links</h2>
+      <p>Our app may include links pointing to third-party websites not operated by us. We bear no responsibility for their content or data practices. We encourage you to review the privacy policies of any external sites you visit.</p>
+
+      <h2>8. Children's Privacy</h2>
+      <p>Our app is not intended for individuals under 13 years of age. We do not intentionally collect personal data from children. If a parent or guardian believes their child has submitted data to us, please reach out and we will promptly remove it from our systems.</p>
+
+      <h2>9. Policy Updates</h2>
+      <p>This Privacy Policy may be revised periodically. Any updates will be reflected on this page. We recommend checking back regularly to stay informed of any changes.</p>
+
+      <h2>10. Contact Us</h2>
+      <p>For questions or feedback regarding this Privacy Policy, reach us at: <a href="mailto:todo@gmail.com">todo@gmail.com</a>.</p>
+    </div>
+
+    <!-- DATA RETENTION -->
+    <div id="retention" class="tab-content">
+      <h2>Data Retention Policy</h2>
+
+      <h2>1. Overview</h2>
+      <p>This Data Retention Policy defines how we manage, store, and dispose of personal information gathered through the use of our app.</p>
+
+      <h2>2. Retention Timeframes</h2>
+      <p>Personal data is retained only for as long as needed to fulfill the original collection purpose, including any legal or operational requirements. Specific timeframes are outlined below:</p>
+      <ul>
+        <li>Personal Details: Kept throughout account activity and for up to 2 years after account closure.</li>
+        <li>Technical Data: Stored for up to 1 year from the collection date.</li>
+        <li>Behavioral Data: Stored for up to 1 year from the collection date.</li>
+      </ul>
+
+      <h2>3. Requesting Deletion</h2>
+      <p>You may request the removal of your personal data at any time by writing to us at <a href="mailto:todo@gmail.com">todo@gmail.com</a>.</p>
+
+      <h2>4. Storage & Security</h2>
+      <p>All personal data is housed on secure, encrypted servers with access restricted to authorized staff. We perform regular security reviews and system updates to maintain data integrity and protect against unauthorized access.</p>
+
+      <h2>5. Legal Retention Requirements</h2>
+      <p>In certain circumstances — such as active legal proceedings or regulatory inquiries — we may be required to retain data beyond the standard periods described above.</p>
+
+      <h2>6. Policy Updates</h2>
+      <p>This Data Retention Policy may be updated from time to time. Changes will be published on this page, and periodic review is encouraged.</p>
+
+      <h2>7. Contact Us</h2>
+      <p>Any questions regarding data retention can be directed to: <a href="mailto:todo@gmail.com">todo@gmail.com</a>.</p>
+    </div>
+
+    <!-- USER RIGHTS -->
+    <div id="rights" class="tab-content">
+      <h2>Your Rights</h2>
+
+      <h2>1. Overview</h2>
+      <p>This section explains the rights available to you with respect to the personal information we hold about you.</p>
+
+      <h2>2. Right to Access</h2>
+      <p>You are entitled to obtain a copy of the personal data we have on file. Submit your request by contacting us at <a href="mailto:todo@gmail.com">todo@gmail.com</a>.</p>
+
+      <h2>3. Right to Correction</h2>
+      <p>If any of your personal data held by us is inaccurate or outdated, you have the right to request that it be corrected. Updates can be made via your account settings or by reaching out to our team.</p>
+
+      <h2>4. Right to Deletion</h2>
+      <p>You may request the permanent removal of your personal data. We will honor such requests as permitted under our legal obligations.</p>
+
+      <h2>5. Right to Restrict Processing</h2>
+      <p>Under certain conditions — for example, if you dispute the accuracy of your data — you may request that we limit how it is processed.</p>
+
+      <h2>6. Right to Data Portability</h2>
+      <p>You have the right to receive your personal data in a widely-used, machine-readable format. Contact us to initiate a portability request.</p>
+
+      <h2>7. Right to Object</h2>
+      <p>You may object to the processing of your personal data for direct marketing or other legitimate business interests at any time.</p>
+
+      <h2>8. Contact Us</h2>
+      <p>To exercise any of these rights or for related questions, please write to:<a href="mailto:todo@gmail.com">todo@gmail.com</a>.</p>
+    </div>
+
+    <!-- USER CONTENT -->
+    <div id="content" class="tab-content">
+      <h2>User Content Policy</h2>
+
+      <h2>1. Overview</h2>
+      <p>This section covers the rules and guidelines that apply to content created and shared by users within our app.</p>
+
+      <h2>2. Ownership of Content</h2>
+      <p>All content you create remains your intellectual property. By sharing it within the app, you grant us a non-exclusive, royalty-free right to use, distribute, and display that content as part of our service.</p>
+
+      <h2>3. Prohibited Content</h2>
+      <p>Content that is unlawful, harmful, or infringes on the rights of others is strictly prohibited. This includes but is not limited to:</p>
+      <ul>
+        <li>Hate speech or content that discriminates against individuals or groups</li>
+        <li>Explicit, obscene, or sexually graphic material</li>
+        <li>Content that breaches copyright, trademarks, or other intellectual property rights</li>
+        <li>Material that glorifies, encourages, or facilitates violence or illegal conduct</li>
+      </ul>
+
+      <h2>4. Content Moderation</h2>
+      <p>We reserve the right to remove content that violates these guidelines or is otherwise considered unsuitable. To flag problematic content, contact us at <a href="mailto:todo@gmail.com">todo@gmail.com</a>.</p>
+
+      <h2>5. User Accountability</h2>
+      <p>You bear full responsibility for the content you post within the app. We do not endorse user-generated content and accept no liability in connection with it.</p>
+
+      <h2>6. Contact Us</h2>
+      <p>Questions or concerns regarding user content can be sent to: <a href="mailto:todo@gmail.com">todo@gmail.com</a>.</p>
+    </div>
+
+    <!-- ADS -->
+    <div id="ads" class="tab-content">
+      <h2>Advertising & Monetization</h2>
+      <p>Our app operates entirely without advertising. We are committed to providing a clean, uninterrupted experience — free from third-party ads, sponsored placements, or any form of in-app commercial promotion.</p>
+      <p>We do not share user data with advertising networks or allow advertisers to target users through our platform. Our revenue model is independent of advertising and prioritizes user experience above all else.</p>
+      <p>If you have any questions about our monetization approach, feel free to reach out to us at: <a href="mailto:todo@gmail.com">todo@gmail.com</a>.</p>
+    </div>
+
+  </div><!-- .container -->
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav-wrapper">
+    <nav class="bottom-nav">
+      <button id="privacy-tab"   onclick="showTab('privacy')">Privacy</button>
+      <button id="retention-tab" onclick="showTab('retention')">Retention</button>
+      <button id="rights-tab"    onclick="showTab('rights')">Your Rights</button>
+      <button id="content-tab"   onclick="showTab('content')">Content</button>
+      <button id="ads-tab"       onclick="showTab('ads')">Ads</button>
+    </nav>
+  </div>
+
+  <!-- AGREE FOOTER -->
+  <div class="agree-footer">
+    <button class="agree-button" onclick="onContinue(event)">Agree &amp; Continue</button>
+  </div>
+
+</body>
+</html>
